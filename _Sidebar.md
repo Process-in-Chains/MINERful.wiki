@@ -1,6 +1,6 @@
 **Contents**
 * [**Home**](https://github.com/cdc08x/MINERful/wiki)
-* [*Installation*](https://github.com/cdc08x/MINERful/wiki/Installation)
+* [**Installation**](https://github.com/cdc08x/MINERful/wiki/Installation)
 * [**Usage**](https://github.com/cdc08x/MINERful/wiki/Usage)
    * [With shell scripts](https://github.com/cdc08x/MINERful/wiki/Usage#minerful-as-a-stand-alone-application-with-sh-files)
    * [Running the JAR](https://github.com/cdc08x/MINERful/wiki/Usage#usage-examples-of-minerful-as-a-stand-alone-application-running-the-jar)
