@@ -5,6 +5,7 @@
    * [With shell scripts](https://github.com/cdc08x/MINERful/wiki/Usage#minerful-as-a-stand-alone-application-with-sh-files)
    * [Running the JAR](https://github.com/cdc08x/MINERful/wiki/Usage#usage-examples-of-minerful-as-a-stand-alone-application-running-the-jar)
    * [**MINERful APIs**](https://github.com/cdc08x/MINERful/wiki/Usage#minerful-apis)
+* [**Running example**](https://github.com/cdc08x/MINERful/wiki/Running-example)
 * [**Publications**](https://github.com/cdc08x/MINERful/wiki/Publications)
 * [**Related projects**](https://github.com/cdc08x/MINERful/wiki/Projects-using-MINERful)
 * [**License**](https://github.com/cdc08x/MINERful/wiki/License)
