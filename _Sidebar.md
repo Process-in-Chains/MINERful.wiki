@@ -1,4 +1,4 @@
-# Contents
+**Contents**
 * [**Home**](https://github.com/cdc08x/MINERful/wiki)
 * [**Usage**](https://github.com/cdc08x/MINERful/wiki/Usage)
    * [With shell scripts](https://github.com/cdc08x/MINERful/wiki/Usage#minerful-as-a-stand-alone-application-with-sh-files)
