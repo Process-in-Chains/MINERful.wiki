@@ -1,4 +1,7 @@
 # Usage
+
+You can run MINERful as a stand-alone software by [invoking the command shell scripts](#minerful-as-a-stand-alone-application-with-sh-files) or directly [running the JAR](#usage-examples-of-minerful-as-a-stand-alone-application-running-the-jar) with your Java installation. If you are a developer, you can include the JAR in your Java project and use [use the MINERful APIs](#minerful-apis).
+
 ## MINERful as a stand-alone application (with `.sh` files)
 The easiest way to launch MINERful is to make use of the `.sh` files.
   - To launch the miner: `run-MINERful.sh`
@@ -34,7 +37,7 @@ The scripts that end with the `-unstable.sh` suffix do not launch MINERful via i
 
       run-MINERful.sh -d all -iLF '/home/user/file.xes' -CSV '/home/user/output.csv' -s 0.95 -c 0.25 -i 0.125
 
-### Usage examples of MINERful as a stand-alone application (directly with bytecode files)
+### Usage examples of MINERful as a stand-alone application (running the JAR)
 
 This is a little bit trickier, but necessary, in case you have a Microsoft Windows system.
 From your prompt, type:
@@ -45,7 +48,7 @@ where the LAUNCHER_CLASS can be either `MinerFulMinerStarter` to launch the mine
 
 The `-h` parameter appended at the end of the prompt shows and explains the parameters you can pass. They are exactly the same as the Linux/MacOS version.
 
-## MINERful as a Java package
+## MINERful APIs
 For advanced users: You can use MINERful as a Java package and integrate it with your software! Check out the [minerful.examples.api](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api) source code to see some examples.
 In particular:
 - [discovery.MinerFulObserverInvokerOnXesFile](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/discovery/MinerFulObserverInvokerOnXesFile.java)  demonstrates how to invoke the MINERful miner as an API, and subsequently observe the changes that are applied to the process model in a [publish/subscribe](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) fashion. Lastly, the model is saved as a Declare Map file.
