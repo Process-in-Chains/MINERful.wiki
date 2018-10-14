@@ -6,6 +6,7 @@
    * [Running the JAR](https://github.com/cdc08x/MINERful/wiki/Usage#usage-examples-of-minerful-as-a-stand-alone-application-running-the-jar)
    * [**MINERful APIs**](https://github.com/cdc08x/MINERful/wiki/Usage#minerful-apis)
 * [**Running example**](https://github.com/cdc08x/MINERful/wiki/Running-example)
+* [**Creating event logs**](https://github.com/cdc08x/MINERful/wiki/Creating-event-logs)
 * [**Publications**](https://github.com/cdc08x/MINERful/wiki/Publications)
 * [**Related projects**](https://github.com/cdc08x/MINERful/wiki/Projects-using-MINERful)
 * [**License**](https://github.com/cdc08x/MINERful/wiki/License)
