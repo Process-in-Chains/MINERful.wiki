@@ -1,4 +1,4 @@
-MINERful
+Using MINERful to create synthetic event logs
 =========================
 
 MINERful can be used also to create event logs that comply with a given declarative workflow specification.
