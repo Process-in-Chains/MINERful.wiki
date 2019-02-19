@@ -1,3 +1,9 @@
 # What is MINERful?
 
-MINERful is a fast process mining tool for discovering declarative process models out of event logs. Event logs can be either real or synthetic, stored as [XES](http://www.xes-standard.org/) files or text documents with strings (every character is considered as an event, every line as a trace). Among the other things, MINERful can also create synthetic logs and export them as [XES](http://www.xes-standard.org/) or [MXML](http://www.processmining.org/logs/mxml) files, simplify existing Declare models, and import/export models written in [JSON](http://www.json.org/) or in the ConDec native language. Simply play around with it!
+MINERful is a process mining, simulation, and analysis tool for declarative process specifications.
+
+The main functionalities of MINERful are:
+* Discovery of declarative specifications of process control-flows out of event logs. Event logs can be either real or synthetic, stored as [XES](http://www.xes-standard.org/) files or text documents with strings (every character is considered as an event, every line as a trace);
+* Simulation of declarative specifications of process control-flows and creation of synthetic event logs. The input process specification can be given as a [JSON](http://www.json.org/) file. The event logs can be exported as [XES](http://www.xes-standard.org/) or [MXML](http://www.processmining.org/logs/mxml) files;
+* Simplification, and inconsistency removal, of declarative specifications of process control-flows.
+
