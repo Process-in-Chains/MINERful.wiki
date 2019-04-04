@@ -4,12 +4,12 @@ Download from the [4TU datacenter website](http://data.4tu.nl/) the real-world e
 To run MINERful, we locate our command shell in the working directory, and launch `run-MINERful.sh` as follows.
 
 ```bash
-./run-MINERful.sh --in-log logs/BPIC2012/financial_log.xes.gz --evt-class 'logspec' --support 0.95 --confidence 0.5 --interest-factor 0.125 --post-processing 'hierarchyconflictredundancydouble' --save-as-csv models/bpic2012-declarative-model.csv --save-as-xml models/bpic2012-declarative-model.xml --save-as-json models/bpic2012-declarative-model.json
+./run-MINERful.sh --in-log-file logs/BPIC2012/financial_log.xes.gz --in-log-evt-classifier 'logspec' --support 0.95 --confidence 0.5 --interest-factor 0.125 --prune-with 'hierarchyconflictredundancydouble' --save-as-csv models/bpic2012-declarative-model.csv --save-as-xml models/bpic2012-declarative-model.xml --save-as-json models/bpic2012-declarative-model.json
 ```
 Alternatively, short names for options can be used:
 
 ```bash
-./run-MINERful.sh -iLF logs/BPIC2012/financial_log.xes.gz -eC 'logspec' -s 0.95 -c 0.5 -i 0.125 -ppAT 'hierarchyconflictredundancydouble' -CSV models/bpic2012-declarative-model.csv -oMF models/bpic2012-declarative-model.xml -JSON models/bpic2012-declarative-model.json
+./run-MINERful.sh -iLF logs/BPIC2012/financial_log.xes.gz -iLClassif 'logspec' -s 0.95 -c 0.5 -i 0.125 -prune 'hierarchyconflictredundancydouble' -CSV models/bpic2012-declarative-model.csv -XML models/bpic2012-declarative-model.xml -JSON models/bpic2012-declarative-model.json
 ```
 
 The *mandatory* `--in-log` option locates the input event log. It should be in the XML-based [XES format](http://www.xes-standard.org/). The `--evt-class` option dictates whether to consider as classifiers for events the sole activity names (default), or the pattern specified within the event log itself (in this case, the junction of activity name and lifecycle transition). The default thresholds for support, confidence level and interest factor of the returned constraints are by default 0.95, 0.25, and 0.125, respectively, but can be modified with the `--support`, `--confidence-level`, and `--interest-factor` option. More information on these metrics and how they are computed can be found in the paper at [DOI:10.1145/2629447](http://doi.acm.org/10.1145/2629447). Some post-processing can be required to polish the returned set of constraints from redundancies or possible internal inconsistencies (the lower the thresholds, the higher their amount). Here we select the most effective and time consuming strategy, that is to say, the double-pass `hierarchyconflictredundancydouble`. The `--save-as-csv`, `save-as-xml` , and `save-as-json` state where the CSV, XML, and JSON versions of the discovered constraints should be saved. The CSV file should show something like this:
