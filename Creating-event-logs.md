@@ -21,12 +21,13 @@ Suppose you have a declarative process specification as follows:
 Let us assume this file is saved in `/home/claudio/Desktop/exampleprocess.json`.
 To generate an event log consisting of 2000 traces, the length of whose traces is between 2 and 24 tasks, and store it in [XES](http://www.xes-standard.org/) format in `/home/claudio/Desktop/examplelog.xes`, run the following command
 ```
-run-MINERfulEventLogMaker.sh --input-model '/home/claudio/Desktop/exampleprocess.json' --input-model-encoding json  --size 2000 --minlen 2 --maxlen 24 --out-enc xes --out-log '/home/claudio/Desktop/examplelog.xes'
+run-MINERfulEventLogMaker.sh --input-model-file '/home/claudio/Desktop/exampleprocess.json' --input-model-encoding json  --size 2000 --minlen 2 --maxlen 24 --out-log-encoding xes --out-log-file '/home/claudio/Desktop/examplelog.xes'
 ```
 The same result can be achieved with a short hand notation for passing parameters:
 ```
-run-MINERfulEventLogMaker.sh --iMF '/home/claudio/Desktop/exampleprocess.json' --iME json -L 2000 --m 2 --M 24 --oLE xes --oLF '/home/claudio/Desktop/examplelog.xes'
+run-MINERfulEventLogMaker.sh -iMF '/home/claudio/Desktop/exampleprocess.json' -iME json -oLL 2000 -oLm 2 -oLM 24 -oLE xes -oLF '/home/claudio/Desktop/examplelog.xes'
 ```
+The rationale for those abbreviations is that the parameter prefixes pertain to the context: `-iM` for the `i`nput `M`odel, `-oL` for the `o`utput (event) `L`og.
 As usual, to have an overview of the parameters, their meaning and their default, you can run:
 ```
 run-MINERfulEventLogMaker.sh -h
