@@ -23,7 +23,7 @@ To generate an event log consisting of 2000 traces, the length of whose traces i
 ```
 run-MINERfulEventLogMaker.sh --input-model-file '/home/claudio/Desktop/exampleprocess.json' --input-model-encoding json  --size 2000 --minlen 2 --maxlen 24 --out-log-encoding xes --out-log-file '/home/claudio/Desktop/examplelog.xes'
 ```
-The same result can be achieved with a short hand notation for passing parameters:
+The same result can be achieved with a shorthand notation for passing parameters:
 ```
 run-MINERfulEventLogMaker.sh -iMF '/home/claudio/Desktop/exampleprocess.json' -iME json -oLL 2000 -oLm 2 -oLM 24 -oLE xes -oLF '/home/claudio/Desktop/examplelog.xes'
 ```
