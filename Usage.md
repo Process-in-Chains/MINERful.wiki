@@ -5,6 +5,7 @@ You can run MINERful as a stand-alone software by [invoking the command shell sc
 ## MINERful as a stand-alone application (with `.sh` files)
 The easiest way to launch MINERful is to make use of the `.sh` files.
   - To launch the miner: `run-MINERful.sh`
+  - To reduce the number of constraints in a process model: `run-MINERfulSimplifier.sh`
   - To create synthetic logs: `run-MINERfulTracesMaker.sh`
   - To run tests (as we did for the evaluation sections of our papers): `test-launchers/*.sh`
 
