@@ -43,9 +43,9 @@ The scripts that end with the `-unstable.sh` suffix do not launch MINERful via i
 This is a little bit trickier, but necessary, in case you have a Microsoft Windows system.
 From your prompt, type:
 
-      java -jar MINERful.jar minerful.<LAUNCHER_CLASS> -h
+      java -cp ".\lib\*;MINERful.jar" minerful.<LAUNCHER_CLASS> -h
 
-where the LAUNCHER_CLASS can be either `MinerFulMinerStarter` to launch the miner, or `MinerFulTracesMakerStarter` to launch the builder of synthetic logs.
+where `LAUNCHER_CLASS` can be `MinerFulMinerStarter` to run the miner, `MinerFulTracesMakerStarter` to launch the builder of synthetic logs, `MinerFulSimplificationStarter` to use the simplification engine, and so on (kudos to [Ralph A.](https://github.com/R4Lpf) for testing the commands on Windows).
 
 The `-h` parameter appended at the end of the prompt shows and explains the parameters you can pass. They are exactly the same as the Linux/MacOS version.
 
