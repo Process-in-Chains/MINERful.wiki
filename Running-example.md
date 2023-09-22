@@ -1,5 +1,5 @@
 # A running example
-Download from the [4TU datacenter website](http://data.4tu.nl/) the real-world event log of the [Business Process Intelligence Challenge (BPIC) 2012](http://www.win.tue.nl/bpi/2012/challenge). Let us consider this log to be saved under the path `logs/BPIC2012/financial_log.xes.gz`.
+Download from the [4TU datacenter website](http://data.4tu.nl/) the real-world event log of the [Business Process Intelligence Challenge (BPIC) 2012](https://doi.org/10.4121/uuid:3926db30-f712-4394-aebc-75976070e91f). Let us consider this log to be saved under the path `logs/BPIC2012/financial_log.xes.gz`.
 
 To run MINERful, we locate our command shell in the working directory, and launch `run-MINERful.sh` as follows.
 
