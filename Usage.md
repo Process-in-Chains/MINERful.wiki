@@ -24,7 +24,7 @@ The scripts that end with the `-unstable.sh` suffix do not launch MINERful via i
   
  Mine an `XES` log file located in `/home/user/file.xes` and export the discovered specification in an `XML` file located in `/home/user/model-condec.xml`, formatted as Declare/ConDec. Set an event based support threshold of 0.95, an event based confidence level threshold of 0.25, and an event based coverage threshold of 0.125, a trace based support threshold of 0.95, a trace based confidence level threshold of 0.25, and a trace based coverage threshold of 0.125 (if you have no idea what these parameters are about, check [this paper](http://dx.doi.org/10.1007/978-3-031-08848-3_4) out):
 
-      run-MINERful.sh -iLF '/home/user/file.xes' - -oConDec '/home/user/model-condec.xml' -s 0.95 -c 0.25 -g 0.125 -sT 0.95 -cT 0.25 -gT 0.125
+      run-MINERful.sh -iLF '/home/user/file.xes' - -oConDec '/home/user/model-condec.xml'  -s 0.05 -c 0.95 -g 0.05 -sT 0.125 -cT 0.95 -gT 0.125
   
 - Mine an `XES` log file located in `/home/user/file.xes`, with comprehensive debug lines
 
@@ -34,9 +34,9 @@ The scripts that end with the `-unstable.sh` suffix do not launch MINERful via i
 
       run-MINERful.sh -d all -iLF '/home/user/file.xes' -oCSV '/home/user/output.csv'
     
-- Mine an `XES` log file located in `/home/user/file.xes`, with comprehensive debug lines. Set an event based support threshold of 0.95, an event based confidence level threshold of 0.25, and an event based coverage threshold of 0.125, a trace based support threshold of 0.95, a trace based confidence level threshold of 0.25, and a trace based coverage threshold of 0.125 (if you have no idea what these parameters are about, check [this paper](http://dx.doi.org/10.1007/978-3-031-08848-3_4) out). Let results be exported in a `CSV` file located in `/home/user/output.csv`:
+- Mine an `XES` log file located in `/home/user/file.xes`, with comprehensive debug lines. Set an event based support threshold of 0.05, an event based confidence level threshold of 0.95, and an event based coverage threshold of 0.05, a trace based support threshold of 0.125, a trace based confidence level threshold of 0.95, and a trace based coverage threshold of 0.125 (if you have no idea what these parameters are about, check [this paper](http://dx.doi.org/10.1007/978-3-031-08848-3_4) out). Let results be exported in a `CSV` file located in `/home/user/output.csv`:
 
-      run-MINERful.sh -d all -iLF '/home/user/file.xes' -oCSV '/home/user/output.csv' -s 0.5 -c 0.5 -g 0.125 -sT 0.5 -cT 0.5 -gT 0.125
+      run-MINERful.sh -d all -iLF '/home/user/file.xes' -oCSV '/home/user/output.csv' -s 0.05 -c 0.95 -g 0.05 -sT 0.125 -cT 0.95 -gT 0.125
 
 ### Usage examples of MINERful as a stand-alone application (running the JAR)
 
