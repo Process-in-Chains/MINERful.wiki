@@ -28,3 +28,7 @@ Selected publications about MINERful and presentation slides:
     Claudio Di Ciccio, Mario Luca Bernardi, Marta Cimitile, Fabrizio Maria Maggi: Generating Event Logs Through the Simulation of Declare Models. EOMAS@CAiSE 2015: 20-36
     - DOI: [10.1007/978-3-319-24626-0_2](https://doi.org/10.1007/978-3-319-24626-0_2)
 
+  - Declarative process specifications:
+
+    Claudio Di Ciccio and Marco Montali. Declarative process specifications: reasoning, discovery, monitoring. Process Mining Handbook. LNBIP, 448:108– 152, 2022.
+    - DOI [DOI:10.1007/978-3-031-08848-3_4](http://dx.doi.org/10.1007/978-3-031-08848-3_4)

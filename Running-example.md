@@ -1,379 +1,983 @@
 # A running example
-Download from the [4TU datacenter website](http://data.4tu.nl/) the real-world event log of the [Business Process Intelligence Challenge (BPIC) 2012](https://doi.org/10.4121/uuid:3926db30-f712-4394-aebc-75976070e91f). Let us consider this log to be saved under the path `logs/BPIC2012/financial_log.xes.gz`.
+Create an event log as illustrated in [**Creating event logs**](https://github.com/cdc08x/MINERful/wiki/Creating-event-logs). The example log can be downloaded from [logs](https://github.com/cdc08x/MINERful/tree/master/logs).
 
 To run MINERful, we locate our command shell in the working directory, and launch `run-MINERful.sh` as follows.
 
 ```bash
-./run-MINERful.sh --in-log-file logs/BPIC2012/financial_log.xes.gz --in-log-evt-classifier 'logspec' --support 0.95 --confidence 0.5 --interest-factor 0.125 --prune-with 'hierarchyconflictredundancydouble' --save-as-csv models/bpic2012-declarative-model.csv --save-as-xml models/bpic2012-declarative-model.xml --save-as-json models/bpic2012-declarative-model.json
+./run-MINERful.sh --in-log-file logs/uniexamplelog.xes --support 0.02 --confidence 1.0 --coverage 0.02 --trace-support 0.05 --trace-confidence 1.0 --trace-coverage 0.05 --prune-with 'hierarchy' --save-as-csv specifications/uni-declarative-specification.csv --save-as-json specifications/uni-declarative-specification.json
 ```
 Alternatively, short names for options can be used:
 ```bash
-./run-MINERful.sh -iLF logs/BPIC2012/financial_log.xes.gz -iLClassif 'logspec' -s 0.95 -c 0.5 -i 0.125 -prune 'hierarchyconflictredundancydouble' -oCSV models/bpic2012-declarative-model.csv -oXML models/bpic2012-declarative-model.xml -oJSON models/bpic2012-declarative-model.json
+./run-MINERful.sh -iLF logs/uniexamplelog.xes -iLClassif 'logspec' -s 0.02 -c 1.0 -g 0.05 -sT 0.05 -cT 1.0 -gT 0.05 -prune 'hierarchy' -oCSV specifications/uni-declarative-specification.csv -oJSON specifications/uni-declarative-specification.json
 ```
-The rationale for those abbreviations is that the parameter prefixes pertain to the context: `-iL` for the `i`nput (event) `L`og, `-o…` for the `o`utput format in which discovered models are saved.
+The rationale for those abbreviations is that the parameter prefixes pertain to the context: `-iL` for the `i`nput (event) `L`og, `-o…` for the `o`utput format in which discovered specifications are saved.
 
-The *mandatory* `--in-log-file` (or `-iLF`) option locates the input event log. It should be in the XML-based [XES format](http://www.xes-standard.org/). The `--in-log-evt-classifier` (or `-iLClassif`) option dictates whether to consider as classifiers for events the sole activity names (default), or the pattern specified within the event log itself (in this case, the junction of activity name and lifecycle transition). The default thresholds for support, confidence level and interest factor of the returned constraints are by default 0.95, 0.25, and 0.125, respectively, but can be modified with the `--support`, `--confidence-level`, and `--interest-factor` option. More information on these metrics and how they are computed can be found in the paper at [DOI:10.1145/2629447](http://doi.acm.org/10.1145/2629447). Some post-processing can be required to polish the returned set of constraints from redundancies or possible internal inconsistencies (the lower the thresholds, the higher their amount). Here we select the most effective and time consuming strategy (`-prune`), that is to say, the double-pass `hierarchyconflictredundancydouble`. The `--save-as-csv` (`-oCSV`), `save-as-xml` (`-oXML`), and `save-as-json` (`-oJSON`) options state where the CSV, XML, and JSON versions of the discovered constraints should be saved. The CSV file should show something like this:
+The *mandatory* `--in-log-file` (or `-iLF`) option locates the input event log. It should be in the XML-based [XES format](http://www.xes-standard.org/). The default thresholds for event based support, confidence and coverage of the returned constraints are by default 0.05, 0.95, and 0.05, respectively, but can be modified with the `--support`, `--confidence`, and `--coverage` option. The default thresholds for trace based support, confidence and coverage of the returned constraints are by default 0.125, 0.95, and 0.125, respectively, but can be modified with the `--trace-support`, `--trace-confidence`, and `--trace-coverage` option. More information on these metrics and how they are computed can be found in the paper at [DOI:10.1007/978-3-031-08848-3_4](http://dx.doi.org/10.1007/978-3-031-08848-3_4). Some post-processing can be required to polish the returned set of constraints from redundancies or possible internal inconsistencies (the lower the thresholds, the higher their amount). Here we select the default and faster strategy (`-prune`), that is to say,`hierarchy`. The `--save-as-csv` (`-oCSV`) and `save-as-json` (`-oJSON`) options state where the CSV and JSON versions of the discovered constraints should be saved. The CSV file should show something like this:
 
-| Constraint | Template | Activation | Target | Support | Confidence level | Interest factor |
-| -----------|----------|------------|--------|--------:|-----------------:|----------------:|
-| AlternatePrecedence(A_PARTLYSUBMITTED+COMPLETE, A_ACCEPTED+COMPLETE) | AlternatePrecedence | A_ACCEPTED+COMPLETE | A_PARTLYSUBMITTED+COMPLETE | 1 | 1 | 0.391 | 
-| AlternatePrecedence(W_Completeren aanvraag+START, A_ACCEPTED+COMPLETE) | AlternatePrecedence | A_ACCEPTED+COMPLETE | W_Completeren aanvraag+START | 1 | 0.563 | 0.22 | 
-| AlternatePrecedence(A_PARTLYSUBMITTED+COMPLETE, A_ACTIVATED+COMPLETE) | AlternatePrecedence | A_ACTIVATED+COMPLETE | A_PARTLYSUBMITTED+COMPLETE | 1 | 1 | 0.172 | 
-| AlternatePrecedence(A_PARTLYSUBMITTED+COMPLETE, A_APPROVED+COMPLETE) | AlternatePrecedence | A_APPROVED+COMPLETE | A_PARTLYSUBMITTED+COMPLETE | 1 | 1 | 0.172 | 
-| AlternatePrecedence(A_PARTLYSUBMITTED+COMPLETE, A_CANCELLED+COMPLETE) | AlternatePrecedence | A_CANCELLED+COMPLETE | A_PARTLYSUBMITTED+COMPLETE | 1 | 1 | 0.214 | 
-| AtMostOne(A_DECLINED+COMPLETE) | AtMostOne | A_DECLINED+COMPLETE |  | 1 | 0.583 | 0.34 | 
-| NotSuccession(A_DECLINED+COMPLETE, W_Completeren aanvraag+START) | NotSuccession | A_DECLINED+COMPLETE | W_Completeren aanvraag+START | 1 | 0.563 | 0.328 | 
-| AlternatePrecedence(A_PARTLYSUBMITTED+COMPLETE, A_FINALIZED+COMPLETE) | AlternatePrecedence | A_FINALIZED+COMPLETE | A_PARTLYSUBMITTED+COMPLETE | 1 | 1 | 0.383 | 
-| AlternatePrecedence(W_Completeren aanvraag+START, A_FINALIZED+COMPLETE) | AlternatePrecedence | A_FINALIZED+COMPLETE | W_Completeren aanvraag+START | 1 | 0.563 | 0.216 | 
-| AtMostOne(A_PARTLYSUBMITTED+COMPLETE) | AtMostOne | A_PARTLYSUBMITTED+COMPLETE |  | 1 | 1 | 1 | 
-| Succession(A_PREACCEPTED+COMPLETE, W_Completeren aanvraag+COMPLETE) | Succession | A_PREACCEPTED+COMPLETE | W_Completeren aanvraag+COMPLETE | 1 | 0.563 | 0.317 | 
-| CoExistence(A_PREACCEPTED+COMPLETE, W_Completeren aanvraag+SCHEDULE) | CoExistence | A_PREACCEPTED+COMPLETE | W_Completeren aanvraag+SCHEDULE | 1 | 0.563 | 0.317 | 
-| ChainResponse(A_PREACCEPTED+COMPLETE, W_Completeren aanvraag+SCHEDULE) | ChainResponse | A_PREACCEPTED+COMPLETE | W_Completeren aanvraag+SCHEDULE | 1 | 0.563 | 0.317 | 
-| AlternatePrecedence(A_PARTLYSUBMITTED+COMPLETE, A_REGISTERED+COMPLETE) | AlternatePrecedence | A_REGISTERED+COMPLETE | A_PARTLYSUBMITTED+COMPLETE | 1 | 1 | 0.172 | 
-| Init(A_SUBMITTED+COMPLETE) | Init | A_SUBMITTED+COMPLETE |  | 1 | 1 | 1 | 
-| ChainSuccession(A_SUBMITTED+COMPLETE, A_PARTLYSUBMITTED+COMPLETE) | ChainSuccession | A_SUBMITTED+COMPLETE | A_PARTLYSUBMITTED+COMPLETE | 1 | 1 | 1 | 
-| AlternatePrecedence(A_PARTLYSUBMITTED+COMPLETE, O_ACCEPTED+COMPLETE) | AlternatePrecedence | O_ACCEPTED+COMPLETE | A_PARTLYSUBMITTED+COMPLETE | 1 | 1 | 0.171 | 
-| Precedence(W_Completeren aanvraag+START, O_CREATED+COMPLETE) | Precedence | O_CREATED+COMPLETE | W_Completeren aanvraag+START | 1 | 0.563 | 0.216 | 
-| Precedence(W_Completeren aanvraag+START, O_SELECTED+COMPLETE) | Precedence | O_SELECTED+COMPLETE | W_Completeren aanvraag+START | 1 | 0.563 | 0.216 | 
-| Precedence(W_Completeren aanvraag+START, O_SENT+COMPLETE) | Precedence | O_SENT+COMPLETE | W_Completeren aanvraag+START | 1 | 0.563 | 0.216 | 
-| Precedence(W_Completeren aanvraag+COMPLETE, O_SENT_BACK+COMPLETE) | Precedence | O_SENT_BACK+COMPLETE | W_Completeren aanvraag+COMPLETE | 1 | 0.563 | 0.14 | 
-| NotChainSuccession(W_Completeren aanvraag+COMPLETE, A_DECLINED+COMPLETE) | NotChainSuccession | W_Completeren aanvraag+COMPLETE | A_DECLINED+COMPLETE | 1 | 0.563 | 0.328 | 
-| Precedence(W_Completeren aanvraag+START, W_Completeren aanvraag+COMPLETE) | Precedence | W_Completeren aanvraag+COMPLETE | W_Completeren aanvraag+START | 1 | 0.563 | 0.317 | 
-| AtMostOne(W_Completeren aanvraag+SCHEDULE) | AtMostOne | W_Completeren aanvraag+SCHEDULE |  | 1 | 0.563 | 0.317 | 
-| NotSuccession(W_Completeren aanvraag+START, A_PREACCEPTED+COMPLETE) | NotSuccession | W_Completeren aanvraag+START | A_PREACCEPTED+COMPLETE | 1 | 0.563 | 0.317 | 
-| Response(W_Completeren aanvraag+START, W_Completeren aanvraag+COMPLETE) | Response | W_Completeren aanvraag+START | W_Completeren aanvraag+COMPLETE | 1 | 0.563 | 0.317 | 
-| Precedence(W_Completeren aanvraag+COMPLETE, W_Nabellen offertes+COMPLETE) | Precedence | W_Nabellen offertes+COMPLETE | W_Completeren aanvraag+COMPLETE | 1 | 0.563 | 0.216 | 
-| Precedence(W_Completeren aanvraag+START, W_Nabellen offertes+SCHEDULE) | Precedence | W_Nabellen offertes+SCHEDULE | W_Completeren aanvraag+START | 1 | 0.563 | 0.216 | 
-| Precedence(W_Completeren aanvraag+COMPLETE, W_Nabellen offertes+START) | Precedence | W_Nabellen offertes+START | W_Completeren aanvraag+COMPLETE | 1 | 0.563 | 0.215 | 
-| Precedence(W_Completeren aanvraag+COMPLETE, W_Valideren aanvraag+COMPLETE) | Precedence | W_Valideren aanvraag+COMPLETE | W_Completeren aanvraag+COMPLETE | 1 | 0.563 | 0.138 | 
-| Precedence(W_Completeren aanvraag+COMPLETE, W_Valideren aanvraag+SCHEDULE) | Precedence | W_Valideren aanvraag+SCHEDULE | W_Completeren aanvraag+COMPLETE | 1 | 0.563 | 0.14 | 
-| Precedence(W_Completeren aanvraag+COMPLETE, W_Valideren aanvraag+START) | Precedence | W_Valideren aanvraag+START | W_Completeren aanvraag+COMPLETE | 1 | 0.563 | 0.138 | 
+|'Constraint'                                                                    |'Template'           |'Activation'                    |'Target'                        |'Confidence'|'Coverage'|'Support'|'Trace confidence'|'Trace coverage'|'Trace support'|'Marked for exclusion'|'Below thresholds'|'Redudant'|'Conflicting'|
+|--------------------------------------------------------------------------------|---------------------|--------------------------------|--------------------------------|------------|----------|---------|------------------|----------------|---------------|----------------------|------------------|----------|-------------|
+|'AtMost1(Create a candidate account)'                                           |'AtMost1'            |''                              |'Create a candidate account'    |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'Init(Create a candidate account)'                                              |'Init'               |''                              |'Create a candidate account'    |1.000       |1.000     |1.000    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Create a candidate account, Enrol in the program)'            |'NotChainResponse'   |'Create a candidate account'    |'Enrol in the program'          |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Create a candidate account, Enter evaluation phase)'          |'NotChainResponse'   |'Create a candidate account'    |'Enter evaluation phase'        |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Create a candidate account, Pay subscription fee)'            |'NotChainResponse'   |'Create a candidate account'    |'Pay subscription fee'          |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Create a candidate account, Pre-enrol in the program)'        |'NotChainResponse'   |'Create a candidate account'    |'Pre-enrol in the program'      |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Create a candidate account, Receive admission notification)'  |'NotChainResponse'   |'Create a candidate account'    |'Receive admission notification'|1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Create a candidate account, Receive rejection notification)'  |'NotChainResponse'   |'Create a candidate account'    |'Receive rejection notification'|1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotPrecedence(Enrol in the program, Create a candidate account)'               |'NotPrecedence'      |'Create a candidate account'    |'Enrol in the program'          |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotPrecedence(Enter evaluation phase, Create a candidate account)'             |'NotPrecedence'      |'Create a candidate account'    |'Enter evaluation phase'        |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotPrecedence(Pay subscription fee, Create a candidate account)'               |'NotPrecedence'      |'Create a candidate account'    |'Pay subscription fee'          |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotPrecedence(Pre-enrol in the program, Create a candidate account)'           |'NotPrecedence'      |'Create a candidate account'    |'Pre-enrol in the program'      |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotPrecedence(Receive admission notification, Create a candidate account)'     |'NotPrecedence'      |'Create a candidate account'    |'Receive admission notification'|1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotPrecedence(Receive rejection notification, Create a candidate account)'     |'NotPrecedence'      |'Create a candidate account'    |'Receive rejection notification'|1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotPrecedence(Register for selection round, Create a candidate account)'       |'NotPrecedence'      |'Create a candidate account'    |'Register for selection round'  |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotPrecedence(Upload admission test score, Create a candidate account)'        |'NotPrecedence'      |'Create a candidate account'    |'Upload admission test score'   |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotPrecedence(Upload certificates, Create a candidate account)'                |'NotPrecedence'      |'Create a candidate account'    |'Upload certificates'           |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'AtMost1(Enrol in the program)'                                                 |'AtMost1'            |''                              |'Enrol in the program'          |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'Precedence(Create a candidate account, Enter evaluation phase)'                |'Precedence'         |'Enter evaluation phase'        |'Create a candidate account'    |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainPrecedence(Create a candidate account, Enter evaluation phase)'        |'NotChainPrecedence' |'Enter evaluation phase'        |'Create a candidate account'    |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotResponse(Enter evaluation phase, Create a candidate account)'               |'NotResponse'        |'Enter evaluation phase'        |'Create a candidate account'    |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Enter evaluation phase, Pre-enrol in the program)'            |'NotChainResponse'   |'Enter evaluation phase'        |'Pre-enrol in the program'      |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainPrecedence(Pay subscription fee, Enter evaluation phase)'              |'NotChainPrecedence' |'Enter evaluation phase'        |'Pay subscription fee'          |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'AlternatePrecedence(Register for selection round, Enter evaluation phase)'     |'AlternatePrecedence'|'Enter evaluation phase'        |'Register for selection round'  |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'Precedence(Upload admission test score, Enter evaluation phase)'               |'Precedence'         |'Enter evaluation phase'        |'Upload admission test score'   |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'AtMost1(Pay subscription fee)'                                                 |'AtMost1'            |''                              |'Pay subscription fee'          |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'AtMost1(Pre-enrol in the program)'                                             |'AtMost1'            |''                              |'Pre-enrol in the program'      |1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'Precedence(Create a candidate account, Receive admission notification)'        |'Precedence'         |'Receive admission notification'|'Create a candidate account'    |1.000       |0.023     |0.023    |1.000             |0.120           |0.120          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainPrecedence(Create a candidate account, Receive admission notification)'|'NotChainPrecedence' |'Receive admission notification'|'Create a candidate account'    |1.000       |0.023     |0.023    |1.000             |0.120           |0.120          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'AlternatePrecedence(Enter evaluation phase, Receive admission notification)'   |'AlternatePrecedence'|'Receive admission notification'|'Enter evaluation phase'        |1.000       |0.023     |0.023    |1.000             |0.120           |0.120          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainPrecedence(Pay subscription fee, Receive admission notification)'      |'NotChainPrecedence' |'Receive admission notification'|'Pay subscription fee'          |1.000       |0.023     |0.023    |1.000             |0.120           |0.120          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotResponse(Receive admission notification, Create a candidate account)'       |'NotResponse'        |'Receive admission notification'|'Create a candidate account'    |1.000       |0.023     |0.023    |1.000             |0.120           |0.120          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Receive admission notification, Enrol in the program)'        |'NotChainResponse'   |'Receive admission notification'|'Enrol in the program'          |1.000       |0.023     |0.023    |1.000             |0.120           |0.120          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Receive admission notification, Pre-enrol in the program)'    |'NotChainResponse'   |'Receive admission notification'|'Pre-enrol in the program'      |1.000       |0.023     |0.023    |1.000             |0.120           |0.120          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotResponse(Receive admission notification, Receive rejection notification)'   |'NotResponse'        |'Receive admission notification'|'Receive rejection notification'|1.000       |0.023     |0.023    |1.000             |0.120           |0.120          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'Precedence(Register for selection round, Receive admission notification)'      |'Precedence'         |'Receive admission notification'|'Register for selection round'  |1.000       |0.023     |0.023    |1.000             |0.120           |0.120          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'Precedence(Upload admission test score, Receive admission notification)'       |'Precedence'         |'Receive admission notification'|'Upload admission test score'   |1.000       |0.023     |0.023    |1.000             |0.120           |0.120          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'AtMost2(Receive rejection notification)'                                       |'AtMost2'            |''                              |'Receive rejection notification'|1.000       |0.175     |0.175    |1.000             |1.000           |1.000          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'Precedence(Create a candidate account, Register for selection round)'          |'Precedence'         |'Register for selection round'  |'Create a candidate account'    |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainPrecedence(Enrol in the program, Register for selection round)'        |'NotChainPrecedence' |'Register for selection round'  |'Enrol in the program'          |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainPrecedence(Pay subscription fee, Register for selection round)'        |'NotChainPrecedence' |'Register for selection round'  |'Pay subscription fee'          |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotResponse(Register for selection round, Create a candidate account)'         |'NotResponse'        |'Register for selection round'  |'Create a candidate account'    |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'AlternateResponse(Register for selection round, Enter evaluation phase)'       |'AlternateResponse'  |'Register for selection round'  |'Enter evaluation phase'        |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Register for selection round, Pre-enrol in the program)'      |'NotChainResponse'   |'Register for selection round'  |'Pre-enrol in the program'      |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'RespondedExistence(Register for selection round, Upload admission test score)' |'RespondedExistence' |'Register for selection round'  |'Upload admission test score'   |1.000       |0.106     |0.106    |1.000             |0.499           |0.499          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'Precedence(Create a candidate account, Upload admission test score)'           |'Precedence'         |'Upload admission test score'   |'Create a candidate account'    |1.000       |0.272     |0.272    |1.000             |0.789           |0.789          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainPrecedence(Pay subscription fee, Upload admission test score)'         |'NotChainPrecedence' |'Upload admission test score'   |'Pay subscription fee'          |1.000       |0.272     |0.272    |1.000             |0.789           |0.789          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotResponse(Upload admission test score, Create a candidate account)'          |'NotResponse'        |'Upload admission test score'   |'Create a candidate account'    |1.000       |0.272     |0.272    |1.000             |0.789           |0.789          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Upload admission test score, Pre-enrol in the program)'       |'NotChainResponse'   |'Upload admission test score'   |'Pre-enrol in the program'      |1.000       |0.272     |0.272    |1.000             |0.789           |0.789          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'Precedence(Create a candidate account, Upload certificates)'                   |'Precedence'         |'Upload certificates'           |'Create a candidate account'    |1.000       |0.283     |0.283    |1.000             |0.725           |0.725          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainPrecedence(Pay subscription fee, Upload certificates)'                 |'NotChainPrecedence' |'Upload certificates'           |'Pay subscription fee'          |1.000       |0.283     |0.283    |1.000             |0.725           |0.725          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotResponse(Upload certificates, Create a candidate account)'                  |'NotResponse'        |'Upload certificates'           |'Create a candidate account'    |1.000       |0.283     |0.283    |1.000             |0.725           |0.725          |FALSE                 |FALSE             |FALSE     |FALSE        |
+|'NotChainResponse(Upload certificates, Pre-enrol in the program)'               |'NotChainResponse'   |'Upload certificates'           |'Pre-enrol in the program'      |1.000       |0.283     |0.283    |1.000             |0.725           |0.725          |FALSE                 |FALSE             |FALSE     |FALSE        |
 
-The JSON version of the model would look like follows:
+
+
+The JSON version of the specification would look like follows:
 ```json
 {
-  "name": "Process model discovered out of financial_log.xes.gz",
-  "tasks": ["W_Completeren aanvraag+COMPLETE", "W_Beoordelen fraude+START", "A_PARTLYSUBMITTED+COMPLETE", "A_PREACCEPTED+COMPLETE", "W_Completeren aanvraag+START", "O_SENT_BACK+COMPLETE", "O_SENT+COMPLETE", "A_ACTIVATED+COMPLETE", "W_Nabellen incomplete dossiers+START", "O_CANCELLED+COMPLETE", "A_SUBMITTED+COMPLETE", "O_SELECTED+COMPLETE", "W_Afhandelen leads+SCHEDULE", "A_REGISTERED+COMPLETE", "W_Nabellen offertes+SCHEDULE", "W_Nabellen offertes+COMPLETE", "A_DECLINED+COMPLETE", "W_Nabellen incomplete dossiers+SCHEDULE", "W_Beoordelen fraude+COMPLETE", "W_Wijzigen contractgegevens+SCHEDULE", "O_CREATED+COMPLETE", "W_Valideren aanvraag+SCHEDULE", "O_ACCEPTED+COMPLETE", "W_Afhandelen leads+COMPLETE", "A_ACCEPTED+COMPLETE", "A_APPROVED+COMPLETE", "A_CANCELLED+COMPLETE", "W_Valideren aanvraag+START", "W_Afhandelen leads+START", "W_Valideren aanvraag+COMPLETE", "W_Nabellen offertes+START", "A_FINALIZED+COMPLETE", "W_Beoordelen fraude+SCHEDULE", "W_Completeren aanvraag+SCHEDULE", "W_Nabellen incomplete dossiers+COMPLETE", "O_DECLINED+COMPLETE"],
-  "constraints": [{
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+COMPLETE"],
-        ["W_Valideren aanvraag+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5629250401161459,
-      "interestFactor": 0.13803212758712555
-    },
-    {
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+START"],
-        ["O_CREATED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5628486284098724,
-      "interestFactor": 0.21568624371326583
-    },
-    {
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+COMPLETE"],
-        ["W_Nabellen offertes+START"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5629250401161459,
-      "interestFactor": 0.2153283984734031
-    },
-    {
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+START"],
-        ["W_Nabellen offertes+SCHEDULE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5628486284098724,
-      "interestFactor": 0.21568624371326583
-    },
-    {
-      "template": "NotSuccession",
-      "parameters": [
-        ["W_Completeren aanvraag+START"],
-        ["A_PREACCEPTED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5628486284098724,
-      "interestFactor": 0.31684158672694507
-    },
-    {
-      "template": "AlternatePrecedence",
-      "parameters": [
-        ["A_PARTLYSUBMITTED+COMPLETE"],
-        ["A_CANCELLED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 1.0,
-      "interestFactor": 0.21448765950943682
-    },
-    {
-      "template": "AlternatePrecedence",
-      "parameters": [
-        ["W_Completeren aanvraag+START"],
-        ["A_FINALIZED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5628486284098724,
-      "interestFactor": 0.21568624371326583
-    },
-    {
-      "template": "AtMostOne",
-      "parameters": [
-        ["W_Completeren aanvraag+SCHEDULE"]
-      ],
-      "support": 0.9996943531749064,
-      "confidence": 0.5627529838648687,
-      "interestFactor": 0.316787746017612
-    },
-    {
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+COMPLETE"],
-        ["O_SENT_BACK+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5629250401161459,
-      "interestFactor": 0.13996776041399392
-    },
-    {
-      "template": "NotChainSuccession",
-      "parameters": [
-        ["W_Completeren aanvraag+COMPLETE"],
-        ["A_DECLINED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5629250401161459,
-      "interestFactor": 0.32841236962533604
-    },
-    {
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+START"],
-        ["W_Completeren aanvraag+COMPLETE"]
-      ],
-      "support": 0.9999582759627822,
-      "confidence": 0.5628251440927526,
-      "interestFactor": 0.31682836681678833
-    },
-    {
-      "template": "CoExistence",
-      "parameters": [
-        ["A_PREACCEPTED+COMPLETE"],
-        ["W_Completeren aanvraag+SCHEDULE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5629250401161459,
-      "interestFactor": 0.31688460078976444
-    },
-    {
-      "template": "Init",
-      "parameters": [
-        ["A_SUBMITTED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 1.0,
-      "interestFactor": 1.0
-    },
-    {
-      "template": "AlternatePrecedence",
-      "parameters": [
-        ["A_PARTLYSUBMITTED+COMPLETE"],
-        ["A_ACTIVATED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 1.0,
-      "interestFactor": 0.17162069229005883
-    },
-    {
-      "template": "AtMostOne",
-      "parameters": [
-        ["A_PARTLYSUBMITTED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 1.0,
-      "interestFactor": 1.0
-    },
-    {
-      "template": "ChainResponse",
-      "parameters": [
-        ["A_PREACCEPTED+COMPLETE"],
-        ["W_Completeren aanvraag+SCHEDULE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5629250401161459,
-      "interestFactor": 0.31688460078976444
-    },
-    {
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+COMPLETE"],
-        ["W_Nabellen offertes+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5629250401161459,
-      "interestFactor": 0.21554346878749955
-    },
-    {
-      "template": "AlternatePrecedence",
-      "parameters": [
-        ["A_PARTLYSUBMITTED+COMPLETE"],
-        ["O_ACCEPTED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 1.0,
-      "interestFactor": 0.1713914571712386
-    },
-    {
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+START"],
-        ["O_SELECTED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5628486284098724,
-      "interestFactor": 0.21568624371326583
-    },
-    {
-      "template": "NotSuccession",
-      "parameters": [
-        ["A_DECLINED+COMPLETE"],
-        ["W_Completeren aanvraag+START"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5628486284098724,
-      "interestFactor": 0.3283677907778234
-    },
-    {
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+COMPLETE"],
-        ["W_Valideren aanvraag+START"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5629250401161459,
-      "interestFactor": 0.13798911352430626
-    },
-    {
-      "template": "ChainSuccession",
-      "parameters": [
-        ["A_SUBMITTED+COMPLETE"],
-        ["A_PARTLYSUBMITTED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 1.0,
-      "interestFactor": 1.0
-    },
-    {
-      "template": "AlternatePrecedence",
-      "parameters": [
-        ["A_PARTLYSUBMITTED+COMPLETE"],
-        ["A_APPROVED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 1.0,
-      "interestFactor": 0.17162069229005883
-    },
-    {
-      "template": "AlternatePrecedence",
-      "parameters": [
-        ["A_PARTLYSUBMITTED+COMPLETE"],
-        ["A_FINALIZED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 1.0,
-      "interestFactor": 0.3832047069611064
-    },
-    {
-      "template": "AlternatePrecedence",
-      "parameters": [
-        ["A_PARTLYSUBMITTED+COMPLETE"],
-        ["A_REGISTERED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 1.0,
-      "interestFactor": 0.17162069229005883
-    },
-    {
-      "template": "AtMostOne",
-      "parameters": [
-        ["A_DECLINED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5834033773974172,
-      "interestFactor": 0.34035950075871324
-    },
-    {
-      "template": "AlternatePrecedence",
-      "parameters": [
-        ["W_Completeren aanvraag+START"],
-        ["A_ACCEPTED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5628486284098724,
-      "interestFactor": 0.2199010496721691
-    },
-    {
-      "template": "Response",
-      "parameters": [
-        ["W_Completeren aanvraag+START"],
-        ["W_Completeren aanvraag+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5628486284098724,
-      "interestFactor": 0.31684158672694507
-    },
-    {
-      "template": "AlternatePrecedence",
-      "parameters": [
-        ["A_PARTLYSUBMITTED+COMPLETE"],
-        ["A_ACCEPTED+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 1.0,
-      "interestFactor": 0.3906930541758997
-    },
-    {
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+COMPLETE"],
-        ["W_Valideren aanvraag+SCHEDULE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5629250401161459,
-      "interestFactor": 0.13996776041399392
-    },
-    {
-      "template": "Succession",
-      "parameters": [
-        ["A_PREACCEPTED+COMPLETE"],
-        ["W_Completeren aanvraag+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5629250401161459,
-      "interestFactor": 0.31688460078976444
-    },
-    {
-      "template": "Precedence",
-      "parameters": [
-        ["W_Completeren aanvraag+START"],
-        ["O_SENT+COMPLETE"]
-      ],
-      "support": 1.0,
-      "confidence": 0.5628486284098724,
-      "interestFactor": 0.21568624371326583
-    }
-  ]
+   "name":"Process specification discovered from uni.xes",
+   "tasks":[
+      "Create a candidate account",
+      "Enter evaluation phase",
+      "Upload certificates",
+      "Receive admission notification",
+      "Pay subscription fee",
+      "Enrol in the program",
+      "Upload admission test score",
+      "Pre-enrol in the program",
+      "Receive rejection notification",
+      "Register for selection round"
+   ],
+   "constraints":[
+      {
+         "template":"NotResponse",
+         "parameters":[
+            [
+               "Upload admission test score"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.2721213715688854,
+         "confidence":1.0,
+         "coverage":0.2721213715688854,
+         "tr_support":0.789,
+         "tr_confidence":1.0,
+         "tr_coverage":0.789
+      },
+      {
+         "template":"NotChainPrecedence",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Enter evaluation phase"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"NotChainPrecedence",
+         "parameters":[
+            [
+               "Pay subscription fee"
+            ],
+            [
+               "Register for selection round"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"NotChainPrecedence",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Receive admission notification"
+            ]
+         ],
+         "support":0.02315180215732702,
+         "confidence":1.0,
+         "coverage":0.02315180215732702,
+         "tr_support":0.12,
+         "tr_confidence":1.0,
+         "tr_coverage":0.12
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Receive admission notification"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotResponse",
+         "parameters":[
+            [
+               "Enter evaluation phase"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Enter evaluation phase"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotChainPrecedence",
+         "parameters":[
+            [
+               "Pay subscription fee"
+            ],
+            [
+               "Upload admission test score"
+            ]
+         ],
+         "support":0.2721213715688854,
+         "confidence":1.0,
+         "coverage":0.2721213715688854,
+         "tr_support":0.789,
+         "tr_confidence":1.0,
+         "tr_coverage":0.789
+      },
+      {
+         "template":"AtMost1",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotPrecedence",
+         "parameters":[
+            [
+               "Pay subscription fee"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotPrecedence",
+         "parameters":[
+            [
+               "Receive rejection notification"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"Precedence",
+         "parameters":[
+            [
+               "Upload admission test score"
+            ],
+            [
+               "Enter evaluation phase"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"NotPrecedence",
+         "parameters":[
+            [
+               "Enrol in the program"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotChainPrecedence",
+         "parameters":[
+            [
+               "Pay subscription fee"
+            ],
+            [
+               "Receive admission notification"
+            ]
+         ],
+         "support":0.02315180215732702,
+         "confidence":1.0,
+         "coverage":0.02315180215732702,
+         "tr_support":0.12,
+         "tr_confidence":1.0,
+         "tr_coverage":0.12
+      },
+      {
+         "template":"NotResponse",
+         "parameters":[
+            [
+               "Upload certificates"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.28317109532579143,
+         "confidence":1.0,
+         "coverage":0.28317109532579143,
+         "tr_support":0.725,
+         "tr_confidence":1.0,
+         "tr_coverage":0.725
+      },
+      {
+         "template":"NotPrecedence",
+         "parameters":[
+            [
+               "Enter evaluation phase"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"Precedence",
+         "parameters":[
+            [
+               "Upload admission test score"
+            ],
+            [
+               "Receive admission notification"
+            ]
+         ],
+         "support":0.02315180215732702,
+         "confidence":1.0,
+         "coverage":0.02315180215732702,
+         "tr_support":0.12,
+         "tr_confidence":1.0,
+         "tr_coverage":0.12
+      },
+      {
+         "template":"Precedence",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Upload certificates"
+            ]
+         ],
+         "support":0.28317109532579143,
+         "confidence":1.0,
+         "coverage":0.28317109532579143,
+         "tr_support":0.725,
+         "tr_confidence":1.0,
+         "tr_coverage":0.725
+      },
+      {
+         "template":"NotChainPrecedence",
+         "parameters":[
+            [
+               "Enrol in the program"
+            ],
+            [
+               "Register for selection round"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"NotPrecedence",
+         "parameters":[
+            [
+               "Upload admission test score"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotChainPrecedence",
+         "parameters":[
+            [
+               "Pay subscription fee"
+            ],
+            [
+               "Enter evaluation phase"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Receive admission notification"
+            ],
+            [
+               "Pre-enrol in the program"
+            ]
+         ],
+         "support":0.02315180215732702,
+         "confidence":1.0,
+         "coverage":0.02315180215732702,
+         "tr_support":0.12,
+         "tr_confidence":1.0,
+         "tr_coverage":0.12
+      },
+      {
+         "template":"NotResponse",
+         "parameters":[
+            [
+               "Receive admission notification"
+            ],
+            [
+               "Receive rejection notification"
+            ]
+         ],
+         "support":0.02315180215732702,
+         "confidence":1.0,
+         "coverage":0.02315180215732702,
+         "tr_support":0.12,
+         "tr_confidence":1.0,
+         "tr_coverage":0.12
+      },
+      {
+         "template":"RespondedExistence",
+         "parameters":[
+            [
+               "Register for selection round"
+            ],
+            [
+               "Upload admission test score"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"NotResponse",
+         "parameters":[
+            [
+               "Register for selection round"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"NotPrecedence",
+         "parameters":[
+            [
+               "Pre-enrol in the program"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Receive rejection notification"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"Init",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":1.0,
+         "confidence":1.0,
+         "coverage":1.0,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Register for selection round"
+            ],
+            [
+               "Pre-enrol in the program"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"AtMost2",
+         "parameters":[
+            [
+               "Receive rejection notification"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"AtMost1",
+         "parameters":[
+            [
+               "Pay subscription fee"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Upload admission test score"
+            ],
+            [
+               "Pre-enrol in the program"
+            ]
+         ],
+         "support":0.2721213715688854,
+         "confidence":1.0,
+         "coverage":0.2721213715688854,
+         "tr_support":0.789,
+         "tr_confidence":1.0,
+         "tr_coverage":0.789
+      },
+      {
+         "template":"NotChainPrecedence",
+         "parameters":[
+            [
+               "Pay subscription fee"
+            ],
+            [
+               "Upload certificates"
+            ]
+         ],
+         "support":0.28317109532579143,
+         "confidence":1.0,
+         "coverage":0.28317109532579143,
+         "tr_support":0.725,
+         "tr_confidence":1.0,
+         "tr_coverage":0.725
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Pay subscription fee"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotPrecedence",
+         "parameters":[
+            [
+               "Upload certificates"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Receive admission notification"
+            ],
+            [
+               "Enrol in the program"
+            ]
+         ],
+         "support":0.02315180215732702,
+         "confidence":1.0,
+         "coverage":0.02315180215732702,
+         "tr_support":0.12,
+         "tr_confidence":1.0,
+         "tr_coverage":0.12
+      },
+      {
+         "template":"Precedence",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Upload admission test score"
+            ]
+         ],
+         "support":0.2721213715688854,
+         "confidence":1.0,
+         "coverage":0.2721213715688854,
+         "tr_support":0.789,
+         "tr_confidence":1.0,
+         "tr_coverage":0.789
+      },
+      {
+         "template":"NotResponse",
+         "parameters":[
+            [
+               "Receive admission notification"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.02315180215732702,
+         "confidence":1.0,
+         "coverage":0.02315180215732702,
+         "tr_support":0.12,
+         "tr_confidence":1.0,
+         "tr_coverage":0.12
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Pre-enrol in the program"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"AlternatePrecedence",
+         "parameters":[
+            [
+               "Register for selection round"
+            ],
+            [
+               "Enter evaluation phase"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"AtMost1",
+         "parameters":[
+            [
+               "Pre-enrol in the program"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"Precedence",
+         "parameters":[
+            [
+               "Register for selection round"
+            ],
+            [
+               "Receive admission notification"
+            ]
+         ],
+         "support":0.02315180215732702,
+         "confidence":1.0,
+         "coverage":0.02315180215732702,
+         "tr_support":0.12,
+         "tr_confidence":1.0,
+         "tr_coverage":0.12
+      },
+      {
+         "template":"NotPrecedence",
+         "parameters":[
+            [
+               "Receive admission notification"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotPrecedence",
+         "parameters":[
+            [
+               "Register for selection round"
+            ],
+            [
+               "Create a candidate account"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"AlternatePrecedence",
+         "parameters":[
+            [
+               "Enter evaluation phase"
+            ],
+            [
+               "Receive admission notification"
+            ]
+         ],
+         "support":0.02315180215732702,
+         "confidence":1.0,
+         "coverage":0.02315180215732702,
+         "tr_support":0.12,
+         "tr_confidence":1.0,
+         "tr_coverage":0.12
+      },
+      {
+         "template":"AlternateResponse",
+         "parameters":[
+            [
+               "Register for selection round"
+            ],
+            [
+               "Enter evaluation phase"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"Precedence",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Register for selection round"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"Precedence",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Receive admission notification"
+            ]
+         ],
+         "support":0.02315180215732702,
+         "confidence":1.0,
+         "coverage":0.02315180215732702,
+         "tr_support":0.12,
+         "tr_confidence":1.0,
+         "tr_coverage":0.12
+      },
+      {
+         "template":"AtMost1",
+         "parameters":[
+            [
+               "Enrol in the program"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"Precedence",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Enter evaluation phase"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Create a candidate account"
+            ],
+            [
+               "Enrol in the program"
+            ]
+         ],
+         "support":0.17539244058581074,
+         "confidence":1.0,
+         "coverage":0.17539244058581074,
+         "tr_support":1.0,
+         "tr_confidence":1.0,
+         "tr_coverage":1.0
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Upload certificates"
+            ],
+            [
+               "Pre-enrol in the program"
+            ]
+         ],
+         "support":0.28317109532579143,
+         "confidence":1.0,
+         "coverage":0.28317109532579143,
+         "tr_support":0.725,
+         "tr_confidence":1.0,
+         "tr_coverage":0.725
+      },
+      {
+         "template":"NotChainResponse",
+         "parameters":[
+            [
+               "Enter evaluation phase"
+            ],
+            [
+               "Pre-enrol in the program"
+            ]
+         ],
+         "support":0.10558624923265807,
+         "confidence":1.0,
+         "coverage":0.10558624923265807,
+         "tr_support":0.499,
+         "tr_confidence":1.0,
+         "tr_coverage":0.499
+      }
+   ]
 }
 ```
-## Considerations
-To speed up the post-processing, other techniques than `hierarchyconflictredundancydouble` (say, `hierarchyconflictredundancy`, or just `hierarchy`, the default) can be used. However, this implies less accuracy in the detection (and removal) of the redundant constraints. Generally, the mining per se is very fast. The post-processing takes most of the computation time.
+The output specifications files can be downloaded from [specifications](https://github.com/cdc08x/MINERful/tree/master/specifications).
 
-To filter out constraints, the thresholds for support, confidence level and interest factor can be increased. Mind however that the confidence level, and even more the interest factor, are rather sensitive to small changes (so, a slight increase may induce many constraints to be cut out). In this running example we kept thresholds quite low so as to show a number of different constraints.
+## Considerations
+For the post-processing, other techniques than `hierarchy` (say, `hierarchyconflictredundancy`, or `hierarchyconflictredundancydouble`, the default) can be used. However, this implies more accuracy in the detection (and removal) of the redundant constraints. Generally, the mining per se is very fast. The post-processing takes most of the computation time.
+
+To filter out constraints, the thresholds event and trace based for support, confidence and coverage can be increased. Mind that especially support and coverage tend to be highly sensitive to slight variations in the threshold as they average over the whole set of events or traces.

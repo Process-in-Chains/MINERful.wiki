@@ -5,8 +5,8 @@ You can run MINERful as a stand-alone software by [invoking the command shell sc
 ## MINERful as a stand-alone application (with `.sh` files)
 The easiest way to launch MINERful is to make use of the `.sh` files.
   - To launch the miner: `run-MINERful.sh`
-  - To reduce the number of constraints in a process model: `run-MINERfulSimplifier.sh`
-  - To create synthetic logs: `run-MINERfulTracesMaker.sh`
+  - To reduce the number of constraints in a process specification: `run-MINERfulSimplifier.sh`
+  - To create synthetic logs: `run-MINERfulTracesMaker.sh` (`run-MINERfulEventLogMaker.sh`)
   - To run tests (as we did for the evaluation sections of our papers): `test-launchers/*.sh`
 
 Each of those launchers can be invoked with the `-h` parameter. An explanation of all possible parameters that can be passed is written there (beware, they are quite an amount so take your time). Depending on the case, some parameters are specified in the `.sh` files, whereas others are left free.
@@ -22,9 +22,9 @@ The scripts that end with the `-unstable.sh` suffix do not launch MINERful via i
 
       run-MINERful.sh -h
   
- Mine an `XES` log file located in `/home/user/file.xes` and export the discovered model in an `XML` file located in `/home/user/model-condec.xml`, formatted as Declare/ConDec. Set a support threshold of 0.95, a confidence level threshold of 0.25, and an interest factor threshold of 0.125 (if you have no idea what these parameters are about, check [this paper](http://doi.acm.org/10.1145/2629447) out):
+ Mine an `XES` log file located in `/home/user/file.xes` and export the discovered specification in an `XML` file located in `/home/user/model-condec.xml`, formatted as Declare/ConDec. Set an event based support threshold of 0.95, an event based confidence level threshold of 0.25, and an event based coverage threshold of 0.125, a trace based support threshold of 0.95, a trace based confidence level threshold of 0.25, and a trace based coverage threshold of 0.125 (if you have no idea what these parameters are about, check [this paper](http://dx.doi.org/10.1007/978-3-031-08848-3_4) out):
 
-      run-MINERful.sh -iLF '/home/user/file.xes' -condec '/home/user/model-condec.xml' -s 0.95 -c 0.25 -i 0.125
+      run-MINERful.sh -iLF '/home/user/file.xes' - -oConDec '/home/user/model-condec.xml' -s 0.95 -c 0.25 -g 0.125 -sT 0.95 -cT 0.25 -gT 0.125
   
 - Mine an `XES` log file located in `/home/user/file.xes`, with comprehensive debug lines
 
@@ -32,11 +32,11 @@ The scripts that end with the `-unstable.sh` suffix do not launch MINERful via i
   
 - Mine an `XES` log file located in `/home/user/file.xes`, with comprehensive debug lines. Let results be exported in a `CSV` file located in `/home/user/output.csv`:
 
-      run-MINERful.sh -d all -iLF '/home/user/file.xes' -CSV '/home/user/output.csv'
+      run-MINERful.sh -d all -iLF '/home/user/file.xes' -oCSV '/home/user/output.csv'
     
-- Mine an `XES` log file located in `/home/user/file.xes`, with comprehensive debug lines. Set a support threshold of 0.95, a confidence level threshold of 0.25, and an interest factor threshold of 0.125 (if you have no idea what these parameters are about, check [this paper](http://doi.acm.org/10.1145/2629447) out). Let results be exported in a `CSV` file located in `/home/user/output.csv`:
+- Mine an `XES` log file located in `/home/user/file.xes`, with comprehensive debug lines. Set an event based support threshold of 0.95, an event based confidence level threshold of 0.25, and an event based coverage threshold of 0.125, a trace based support threshold of 0.95, a trace based confidence level threshold of 0.25, and a trace based coverage threshold of 0.125 (if you have no idea what these parameters are about, check [this paper](http://dx.doi.org/10.1007/978-3-031-08848-3_4) out). Let results be exported in a `CSV` file located in `/home/user/output.csv`:
 
-      run-MINERful.sh -d all -iLF '/home/user/file.xes' -CSV '/home/user/output.csv' -s 0.95 -c 0.25 -i 0.125
+      run-MINERful.sh -d all -iLF '/home/user/file.xes' -oCSV '/home/user/output.csv' -s 0.5 -c 0.5 -g 0.125 -sT 0.5 -cT 0.5 -gT 0.125
 
 ### Usage examples of MINERful as a stand-alone application (running the JAR)
 
@@ -52,8 +52,8 @@ The `-h` parameter appended at the end of the prompt shows and explains the para
 ## MINERful APIs
 For advanced users: You can use MINERful as a Java package and integrate it with your software! Check out the [minerful.examples.api](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api) source code to see some examples.
 In particular:
-- [discovery.MinerFulObserverInvokerOnXesFile](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/discovery/MinerFulObserverInvokerOnXesFile.java)  demonstrates how to invoke the MINERful miner as an API, and subsequently observe the changes that are applied to the process model in a [publish/subscribe](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) fashion. Lastly, the model is saved as a Declare Map file.
-- [discovery.MinerFulCallerOnStringFile](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/discovery/MinerFulCallerOnStringFile.java) demonstrates how to call MINERful to discover a process model out of strings saved on a file.
-- [io.FromDeclareMapToJSONandXMLandCSV](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/io/FromDeclareMapToJSONandXMLandCSV.java) demonstrates how to call MINERful to load a process model stored as a Declare map XML file, and then store it converted into MINERful XML, CSV, and JSON formats.
-- [logmaking.FromCharactersProcessModelToLog](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/logmaking/FromStringsProcessModelToLog.java) demonstrates how to generate XES logs starting from the definitions of new constraints. It can be interesting also because it shows how to create a process model on the fly.
-- [logmaking.FromStringsProcessModelToLog](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/logmaking/FromStringsProcessModelToLog.java) demonstrates how to generate XES logs starting from the definitions of constraints exerted on activities identified by single characters (more or less the same as above).
+- [discovery.MinerFulObserverInvokerOnXesFile](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/discovery/MinerFulObserverInvokerOnXesFile.java)  demonstrates how to invoke the MINERful miner as an API, and subsequently observe the changes that are applied to the process specification in a [publish/subscribe](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) fashion. Lastly, the specification is saved as a Declare Map file.
+- [discovery.MinerFulCallerOnStringFile](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/discovery/MinerFulCallerOnStringFile.java) demonstrates how to call MINERful to discover a process specification out of strings saved on a file.
+- [io.FromDeclareMapToJSONandCSV](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/io/FromDeclareMapToJSONandCSV.java) demonstrates how to call MINERful to load a process specification stored as a Declare map XML file, and then store it converted into MINERful CSV, and JSON formats.
+- [logmaking.FromCharactersProcessSpecificationToLog](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/logmaking/FromStringsProcessSpecificationToLog.java) demonstrates how to generate XES logs starting from the definitions of new constraints. It can be interesting also because it shows how to create a process specification on the fly.
+- [logmaking.FromStringsProcessSpecificationToLog](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/logmaking/FromStringsProcessSpecificationToLog.java) demonstrates how to generate XES logs starting from the definitions of constraints exerted on activities identified by single characters (more or less the same as above).
