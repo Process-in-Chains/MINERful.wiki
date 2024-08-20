@@ -75,904 +75,955 @@ The *mandatory* `--in-log-file` (or `-iLF`) option locates the input event log. 
 The JSON version of the specification would look like follows:
 ```json
 {
-   "name":"Process specification discovered from uni.xes",
-   "tasks":[
-      "Create a candidate account",
-      "Enter evaluation phase",
-      "Upload certificates",
-      "Receive admission notification",
-      "Pay subscription fee",
-      "Enrol in the program",
-      "Upload admission test score",
-      "Pre-enrol in the program",
-      "Receive rejection notification",
-      "Register for selection round"
-   ],
-   "constraints":[
-      {
-         "template":"NotResponse",
-         "parameters":[
-            [
-               "Upload admission test score"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.2721213715688854,
-         "confidence":1.0,
-         "coverage":0.2721213715688854,
-         "tr_support":0.789,
-         "tr_confidence":1.0,
-         "tr_coverage":0.789
-      },
-      {
-         "template":"NotChainPrecedence",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Enter evaluation phase"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"NotChainPrecedence",
-         "parameters":[
-            [
-               "Pay subscription fee"
-            ],
-            [
-               "Register for selection round"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"NotChainPrecedence",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Receive admission notification"
-            ]
-         ],
-         "support":0.02315180215732702,
-         "confidence":1.0,
-         "coverage":0.02315180215732702,
-         "tr_support":0.12,
-         "tr_confidence":1.0,
-         "tr_coverage":0.12
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Receive admission notification"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotResponse",
-         "parameters":[
-            [
-               "Enter evaluation phase"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Enter evaluation phase"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotChainPrecedence",
-         "parameters":[
-            [
-               "Pay subscription fee"
-            ],
-            [
-               "Upload admission test score"
-            ]
-         ],
-         "support":0.2721213715688854,
-         "confidence":1.0,
-         "coverage":0.2721213715688854,
-         "tr_support":0.789,
-         "tr_confidence":1.0,
-         "tr_coverage":0.789
-      },
-      {
-         "template":"AtMost1",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotPrecedence",
-         "parameters":[
-            [
-               "Pay subscription fee"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotPrecedence",
-         "parameters":[
-            [
-               "Receive rejection notification"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"Precedence",
-         "parameters":[
-            [
-               "Upload admission test score"
-            ],
-            [
-               "Enter evaluation phase"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"NotPrecedence",
-         "parameters":[
-            [
-               "Enrol in the program"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotChainPrecedence",
-         "parameters":[
-            [
-               "Pay subscription fee"
-            ],
-            [
-               "Receive admission notification"
-            ]
-         ],
-         "support":0.02315180215732702,
-         "confidence":1.0,
-         "coverage":0.02315180215732702,
-         "tr_support":0.12,
-         "tr_confidence":1.0,
-         "tr_coverage":0.12
-      },
-      {
-         "template":"NotResponse",
-         "parameters":[
-            [
-               "Upload certificates"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.28317109532579143,
-         "confidence":1.0,
-         "coverage":0.28317109532579143,
-         "tr_support":0.725,
-         "tr_confidence":1.0,
-         "tr_coverage":0.725
-      },
-      {
-         "template":"NotPrecedence",
-         "parameters":[
-            [
-               "Enter evaluation phase"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"Precedence",
-         "parameters":[
-            [
-               "Upload admission test score"
-            ],
-            [
-               "Receive admission notification"
-            ]
-         ],
-         "support":0.02315180215732702,
-         "confidence":1.0,
-         "coverage":0.02315180215732702,
-         "tr_support":0.12,
-         "tr_confidence":1.0,
-         "tr_coverage":0.12
-      },
-      {
-         "template":"Precedence",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Upload certificates"
-            ]
-         ],
-         "support":0.28317109532579143,
-         "confidence":1.0,
-         "coverage":0.28317109532579143,
-         "tr_support":0.725,
-         "tr_confidence":1.0,
-         "tr_coverage":0.725
-      },
-      {
-         "template":"NotChainPrecedence",
-         "parameters":[
-            [
-               "Enrol in the program"
-            ],
-            [
-               "Register for selection round"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"NotPrecedence",
-         "parameters":[
-            [
-               "Upload admission test score"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotChainPrecedence",
-         "parameters":[
-            [
-               "Pay subscription fee"
-            ],
-            [
-               "Enter evaluation phase"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Receive admission notification"
-            ],
-            [
-               "Pre-enrol in the program"
-            ]
-         ],
-         "support":0.02315180215732702,
-         "confidence":1.0,
-         "coverage":0.02315180215732702,
-         "tr_support":0.12,
-         "tr_confidence":1.0,
-         "tr_coverage":0.12
-      },
-      {
-         "template":"NotResponse",
-         "parameters":[
-            [
-               "Receive admission notification"
-            ],
-            [
-               "Receive rejection notification"
-            ]
-         ],
-         "support":0.02315180215732702,
-         "confidence":1.0,
-         "coverage":0.02315180215732702,
-         "tr_support":0.12,
-         "tr_confidence":1.0,
-         "tr_coverage":0.12
-      },
-      {
-         "template":"RespondedExistence",
-         "parameters":[
-            [
-               "Register for selection round"
-            ],
-            [
-               "Upload admission test score"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"NotResponse",
-         "parameters":[
-            [
-               "Register for selection round"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"NotPrecedence",
-         "parameters":[
-            [
-               "Pre-enrol in the program"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Receive rejection notification"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"Init",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":1.0,
-         "confidence":1.0,
-         "coverage":1.0,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Register for selection round"
-            ],
-            [
-               "Pre-enrol in the program"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"AtMost2",
-         "parameters":[
-            [
-               "Receive rejection notification"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"AtMost1",
-         "parameters":[
-            [
-               "Pay subscription fee"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Upload admission test score"
-            ],
-            [
-               "Pre-enrol in the program"
-            ]
-         ],
-         "support":0.2721213715688854,
-         "confidence":1.0,
-         "coverage":0.2721213715688854,
-         "tr_support":0.789,
-         "tr_confidence":1.0,
-         "tr_coverage":0.789
-      },
-      {
-         "template":"NotChainPrecedence",
-         "parameters":[
-            [
-               "Pay subscription fee"
-            ],
-            [
-               "Upload certificates"
-            ]
-         ],
-         "support":0.28317109532579143,
-         "confidence":1.0,
-         "coverage":0.28317109532579143,
-         "tr_support":0.725,
-         "tr_confidence":1.0,
-         "tr_coverage":0.725
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Pay subscription fee"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotPrecedence",
-         "parameters":[
-            [
-               "Upload certificates"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Receive admission notification"
-            ],
-            [
-               "Enrol in the program"
-            ]
-         ],
-         "support":0.02315180215732702,
-         "confidence":1.0,
-         "coverage":0.02315180215732702,
-         "tr_support":0.12,
-         "tr_confidence":1.0,
-         "tr_coverage":0.12
-      },
-      {
-         "template":"Precedence",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Upload admission test score"
-            ]
-         ],
-         "support":0.2721213715688854,
-         "confidence":1.0,
-         "coverage":0.2721213715688854,
-         "tr_support":0.789,
-         "tr_confidence":1.0,
-         "tr_coverage":0.789
-      },
-      {
-         "template":"NotResponse",
-         "parameters":[
-            [
-               "Receive admission notification"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.02315180215732702,
-         "confidence":1.0,
-         "coverage":0.02315180215732702,
-         "tr_support":0.12,
-         "tr_confidence":1.0,
-         "tr_coverage":0.12
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Pre-enrol in the program"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"AlternatePrecedence",
-         "parameters":[
-            [
-               "Register for selection round"
-            ],
-            [
-               "Enter evaluation phase"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"AtMost1",
-         "parameters":[
-            [
-               "Pre-enrol in the program"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"Precedence",
-         "parameters":[
-            [
-               "Register for selection round"
-            ],
-            [
-               "Receive admission notification"
-            ]
-         ],
-         "support":0.02315180215732702,
-         "confidence":1.0,
-         "coverage":0.02315180215732702,
-         "tr_support":0.12,
-         "tr_confidence":1.0,
-         "tr_coverage":0.12
-      },
-      {
-         "template":"NotPrecedence",
-         "parameters":[
-            [
-               "Receive admission notification"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotPrecedence",
-         "parameters":[
-            [
-               "Register for selection round"
-            ],
-            [
-               "Create a candidate account"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"AlternatePrecedence",
-         "parameters":[
-            [
-               "Enter evaluation phase"
-            ],
-            [
-               "Receive admission notification"
-            ]
-         ],
-         "support":0.02315180215732702,
-         "confidence":1.0,
-         "coverage":0.02315180215732702,
-         "tr_support":0.12,
-         "tr_confidence":1.0,
-         "tr_coverage":0.12
-      },
-      {
-         "template":"AlternateResponse",
-         "parameters":[
-            [
-               "Register for selection round"
-            ],
-            [
-               "Enter evaluation phase"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"Precedence",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Register for selection round"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"Precedence",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Receive admission notification"
-            ]
-         ],
-         "support":0.02315180215732702,
-         "confidence":1.0,
-         "coverage":0.02315180215732702,
-         "tr_support":0.12,
-         "tr_confidence":1.0,
-         "tr_coverage":0.12
-      },
-      {
-         "template":"AtMost1",
-         "parameters":[
-            [
-               "Enrol in the program"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"Precedence",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Enter evaluation phase"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Create a candidate account"
-            ],
-            [
-               "Enrol in the program"
-            ]
-         ],
-         "support":0.17539244058581074,
-         "confidence":1.0,
-         "coverage":0.17539244058581074,
-         "tr_support":1.0,
-         "tr_confidence":1.0,
-         "tr_coverage":1.0
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Upload certificates"
-            ],
-            [
-               "Pre-enrol in the program"
-            ]
-         ],
-         "support":0.28317109532579143,
-         "confidence":1.0,
-         "coverage":0.28317109532579143,
-         "tr_support":0.725,
-         "tr_confidence":1.0,
-         "tr_coverage":0.725
-      },
-      {
-         "template":"NotChainResponse",
-         "parameters":[
-            [
-               "Enter evaluation phase"
-            ],
-            [
-               "Pre-enrol in the program"
-            ]
-         ],
-         "support":0.10558624923265807,
-         "confidence":1.0,
-         "coverage":0.10558624923265807,
-         "tr_support":0.499,
-         "tr_confidence":1.0,
-         "tr_coverage":0.499
-      }
-   ]
+  "name": "Process specification discovered from uniexamplelog.xes",
+  "tasks": [
+    "Create a candidate account",
+    "Enter evaluation phase",
+    "Upload certificates",
+    "Receive admission notification",
+    "Pay subscription fee",
+    "Enrol in the program",
+    "Upload admission test score",
+    "Pre-enrol in the program",
+    "Receive rejection notification",
+    "Register for selection round"
+  ],
+  "constraints": [
+    {
+      "template": "NotResponse",
+      "parameters": [
+        [
+          "Upload admission test score"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.2721213715688854,
+      "confidence": 1.0,
+      "coverage": 0.2721213715688854,
+      "tr_support": 0.789,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.789
+    },
+    {
+      "template": "NotChainSuccession",
+      "parameters": [
+        [
+          "Pre-enrol in the program"
+        ],
+        [
+          "Enter evaluation phase"
+        ]
+      ],
+      "support": 0.11356660527931246,
+      "confidence": 1.0,
+      "coverage": 0.11356660527931246,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "CoExistence",
+      "parameters": [
+        [
+          "Register for selection round"
+        ],
+        [
+          "Enter evaluation phase"
+        ]
+      ],
+      "support": 0.21117249846531613,
+      "confidence": 1.0,
+      "coverage": 0.21117249846531613,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotChainPrecedence",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Enter evaluation phase"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotChainPrecedence",
+      "parameters": [
+        [
+          "Pay subscription fee"
+        ],
+        [
+          "Register for selection round"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotChainSuccession",
+      "parameters": [
+        [
+          "Receive rejection notification"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.1905638866964834,
+      "confidence": 1.0,
+      "coverage": 0.1905638866964834,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotChainResponse",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Receive admission notification"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotResponse",
+      "parameters": [
+        [
+          "Enter evaluation phase"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotChainResponse",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Enter evaluation phase"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotChainPrecedence",
+      "parameters": [
+        [
+          "Pay subscription fee"
+        ],
+        [
+          "Upload admission test score"
+        ]
+      ],
+      "support": 0.2721213715688854,
+      "confidence": 1.0,
+      "coverage": 0.2721213715688854,
+      "tr_support": 0.789,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.789
+    },
+    {
+      "template": "NotChainSuccession",
+      "parameters": [
+        [
+          "Enter evaluation phase"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.2809786898184688,
+      "confidence": 1.0,
+      "coverage": 0.2809786898184688,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "AtMost1",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotPrecedence",
+      "parameters": [
+        [
+          "Pay subscription fee"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "Upload admission test score"
+        ],
+        [
+          "Enter evaluation phase"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotPrecedence",
+      "parameters": [
+        [
+          "Receive rejection notification"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotPrecedence",
+      "parameters": [
+        [
+          "Enrol in the program"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "CoExistence",
+      "parameters": [
+        [
+          "Enter evaluation phase"
+        ],
+        [
+          "Register for selection round"
+        ]
+      ],
+      "support": 0.21117249846531613,
+      "confidence": 1.0,
+      "coverage": 0.21117249846531613,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotChainSuccession",
+      "parameters": [
+        [
+          "Pre-enrol in the program"
+        ],
+        [
+          "Register for selection round"
+        ]
+      ],
+      "support": 0.11356660527931246,
+      "confidence": 1.0,
+      "coverage": 0.11356660527931246,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotResponse",
+      "parameters": [
+        [
+          "Upload certificates"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.28317109532579143,
+      "confidence": 1.0,
+      "coverage": 0.28317109532579143,
+      "tr_support": 0.725,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.725
+    },
+    {
+      "template": "NotPrecedence",
+      "parameters": [
+        [
+          "Enter evaluation phase"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Upload certificates"
+        ]
+      ],
+      "support": 0.28317109532579143,
+      "confidence": 1.0,
+      "coverage": 0.28317109532579143,
+      "tr_support": 0.725,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.725
+    },
+    {
+      "template": "NotChainSuccession",
+      "parameters": [
+        [
+          "Pre-enrol in the program"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.18337279663246514,
+      "confidence": 1.0,
+      "coverage": 0.18337279663246514,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotChainPrecedence",
+      "parameters": [
+        [
+          "Enrol in the program"
+        ],
+        [
+          "Register for selection round"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotPrecedence",
+      "parameters": [
+        [
+          "Upload admission test score"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotChainPrecedence",
+      "parameters": [
+        [
+          "Pay subscription fee"
+        ],
+        [
+          "Enter evaluation phase"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "RespondedExistence",
+      "parameters": [
+        [
+          "Register for selection round"
+        ],
+        [
+          "Upload admission test score"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotResponse",
+      "parameters": [
+        [
+          "Register for selection round"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotPrecedence",
+      "parameters": [
+        [
+          "Pre-enrol in the program"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "AlternateSuccession",
+      "parameters": [
+        [
+          "Enter evaluation phase"
+        ],
+        [
+          "Register for selection round"
+        ]
+      ],
+      "support": 0.21117249846531613,
+      "confidence": 1.0,
+      "coverage": 0.21117249846531613,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "Init",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 1.0,
+      "confidence": 1.0,
+      "coverage": 1.0,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotChainResponse",
+      "parameters": [
+        [
+          "Register for selection round"
+        ],
+        [
+          "Pre-enrol in the program"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotChainResponse",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Receive rejection notification"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "AtMost2",
+      "parameters": [
+        [
+          "Receive rejection notification"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "AtMost1",
+      "parameters": [
+        [
+          "Pay subscription fee"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotChainResponse",
+      "parameters": [
+        [
+          "Upload admission test score"
+        ],
+        [
+          "Pre-enrol in the program"
+        ]
+      ],
+      "support": 0.2721213715688854,
+      "confidence": 1.0,
+      "coverage": 0.2721213715688854,
+      "tr_support": 0.789,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.789
+    },
+    {
+      "template": "NotChainPrecedence",
+      "parameters": [
+        [
+          "Pay subscription fee"
+        ],
+        [
+          "Upload certificates"
+        ]
+      ],
+      "support": 0.28317109532579143,
+      "confidence": 1.0,
+      "coverage": 0.28317109532579143,
+      "tr_support": 0.725,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.725
+    },
+    {
+      "template": "NotChainResponse",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Pay subscription fee"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotPrecedence",
+      "parameters": [
+        [
+          "Upload certificates"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotChainSuccession",
+      "parameters": [
+        [
+          "Receive admission notification"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.19854424274313778,
+      "confidence": 1.0,
+      "coverage": 0.19854424274313778,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Upload admission test score"
+        ]
+      ],
+      "support": 0.2721213715688854,
+      "confidence": 1.0,
+      "coverage": 0.2721213715688854,
+      "tr_support": 0.789,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.789
+    },
+    {
+      "template": "NotChainResponse",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Pre-enrol in the program"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "AtMost1",
+      "parameters": [
+        [
+          "Pre-enrol in the program"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "AlternatePrecedence",
+      "parameters": [
+        [
+          "Register for selection round"
+        ],
+        [
+          "Enter evaluation phase"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotChainSuccession",
+      "parameters": [
+        [
+          "Pay subscription fee"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.18337279663246514,
+      "confidence": 1.0,
+      "coverage": 0.18337279663246514,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotPrecedence",
+      "parameters": [
+        [
+          "Receive admission notification"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotPrecedence",
+      "parameters": [
+        [
+          "Register for selection round"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "AlternateResponse",
+      "parameters": [
+        [
+          "Register for selection round"
+        ],
+        [
+          "Enter evaluation phase"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotChainSuccession",
+      "parameters": [
+        [
+          "Pre-enrol in the program"
+        ],
+        [
+          "Upload admission test score"
+        ]
+      ],
+      "support": 0.28010172761553975,
+      "confidence": 1.0,
+      "coverage": 0.28010172761553975,
+      "tr_support": 0.789,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.789
+    },
+    {
+      "template": "Succession",
+      "parameters": [
+        [
+          "Enter evaluation phase"
+        ],
+        [
+          "Register for selection round"
+        ]
+      ],
+      "support": 0.21117249846531613,
+      "confidence": 1.0,
+      "coverage": 0.21117249846531613,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Register for selection round"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotChainSuccession",
+      "parameters": [
+        [
+          "Enrol in the program"
+        ],
+        [
+          "Create a candidate account"
+        ]
+      ],
+      "support": 0.17925107427869857,
+      "confidence": 1.0,
+      "coverage": 0.17925107427869857,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Enter evaluation phase"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "AtMost1",
+      "parameters": [
+        [
+          "Enrol in the program"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotChainResponse",
+      "parameters": [
+        [
+          "Create a candidate account"
+        ],
+        [
+          "Enrol in the program"
+        ]
+      ],
+      "support": 0.17539244058581074,
+      "confidence": 1.0,
+      "coverage": 0.17539244058581074,
+      "tr_support": 1.0,
+      "tr_confidence": 1.0,
+      "tr_coverage": 1.0
+    },
+    {
+      "template": "NotChainResponse",
+      "parameters": [
+        [
+          "Enter evaluation phase"
+        ],
+        [
+          "Pre-enrol in the program"
+        ]
+      ],
+      "support": 0.10558624923265807,
+      "confidence": 1.0,
+      "coverage": 0.10558624923265807,
+      "tr_support": 0.499,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.499
+    },
+    {
+      "template": "NotChainResponse",
+      "parameters": [
+        [
+          "Upload certificates"
+        ],
+        [
+          "Pre-enrol in the program"
+        ]
+      ],
+      "support": 0.28317109532579143,
+      "confidence": 1.0,
+      "coverage": 0.28317109532579143,
+      "tr_support": 0.725,
+      "tr_confidence": 1.0,
+      "tr_coverage": 0.725
+    }
+  ]
 }
 ```
 The output specifications files can be downloaded from [specifications](https://github.com/cdc08x/MINERful/tree/master/specifications).
