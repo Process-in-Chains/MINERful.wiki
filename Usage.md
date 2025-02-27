@@ -7,6 +7,8 @@ The easiest way to launch MINERful is to make use of the `.sh` files.
   - To launch the miner: `run-MINERful.sh`
   - To reduce the number of constraints in a process specification: `run-MINERfulSimplifier.sh`
   - To create synthetic logs: `run-MINERfulEventLogMaker.sh`
+  - To launch the miner on sublogs as windows over an original event log: `run-MINERfulSlider.sh`
+  - To check the fitness of a passed declarative process specification with an event log: `run-MINERfulFitnessChecker.sh`.
   - To run tests (as we did for the evaluation sections of our papers): `test-launchers/*.sh`
 
 Each of those launchers can be invoked with the `-h` parameter. An explanation of all possible parameters that can be passed is written there (beware, they are quite an amount so take your time). Depending on the case, some parameters are specified in the `.sh` files, whereas others are left free.
