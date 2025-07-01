@@ -68,7 +68,7 @@ run-MINERful.sh -iLF '/home/claudio/Desktop/uniexamplelog.xes'
 
 For more information on how the log generator works, or how it has been used, feel free to refer to the following publications:
 
-  - Simulation of declarative models:
+  - Simulation of declarative specifications:
 
     Claudio Di Ciccio, Mario Luca Bernardi, Marta Cimitile, Fabrizio Maria Maggi: Generating Event Logs Through the Simulation of Declare Models. EOMAS@CAiSE 2015: 20-36
     - DOI: [10.1007/978-3-319-24626-0_2](https://doi.org/10.1007/978-3-319-24626-0_2)
