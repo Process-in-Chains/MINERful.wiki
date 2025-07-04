@@ -58,8 +58,7 @@ In particular:
 - [discovery.MinerFulCallerOnStringFile](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/discovery/MinerFulCallerOnStringFile.java) demonstrates how to call MINERful to discover a process specification out of strings saved on a file.
 - [logmaking.FromCharactersProcessSpecificationToLog](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/logmaking/FromStringsProcessSpecificationToLog.java) demonstrates how to generate XES logs starting from the definitions of new constraints. It can be interesting also because it shows how to create a process specification on the fly.
 - [logmaking.FromStringsProcessSpecificationToLog](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/logmaking/FromStringsProcessSpecificationToLog.java) demonstrates how to generate XES logs starting from the definitions of constraints exerted on activities identified by single characters (more or less the same as above).
--[logmaking. FromJsonProcessSpecificationToLog]
-(https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/logmaking/FromJsonProcessSpecificationToLog.java)
-demonstrates how to generate XES logs starting with the definitions of constraints specified with JSON objects. [formal.AllLTLfRegExpAndAutomataPrinter]
-(https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/formal/AllLTLfRegExpAndAutomataPrinter.java)
+- [logmaking. FromJsonProcessSpecificationToLog](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/logmaking/FromJsonProcessSpecificationToLog.java)
+demonstrates how to generate XES logs starting with the definitions of constraints specified with JSON objects. 
+- [formal.AllLTLfRegExpAndAutomataPrinter](https://github.com/cdc08x/MINERful/tree/master/src/minerful/examples/api/formal/AllLTLfRegExpAndAutomataPrinter.java)
 generates LTL_f formula, regular expressions and automata for each DECLARE constraint that MINERful can discover.
