@@ -1,3 +1,2 @@
 # Contact
-Please contact the developer, [Claudio Di Ciccio](https:/diciccio.net/), for any information, comment or bug reporting:
-[claudio@diciccio.net](mailto:claudio@diciccio.net).
+Please contact the developers, [Claudio Di Ciccio](http://claudio.diciccio.net/) and [Cecilia Iacometta](https://github.com/ceciliaiacometta), for any information, comment or bug reporting.
